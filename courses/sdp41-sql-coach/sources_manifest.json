@@ -1,0 +1,73 @@
+[
+  {
+    "file": "pg16_sql_tutorial.md",
+    "title": "PostgreSQL 16 Tutorial: SQL Language, Joins, Aggregates, Foreign Keys, Transactions",
+    "url": "https://www.postgresql.org/docs/16/tutorial-sql.html",
+    "urls": [
+      "https://www.postgresql.org/docs/16/tutorial-sql.html",
+      "https://www.postgresql.org/docs/16/tutorial-select.html",
+      "https://www.postgresql.org/docs/16/tutorial-join.html",
+      "https://www.postgresql.org/docs/16/tutorial-agg.html",
+      "https://www.postgresql.org/docs/16/tutorial-update.html",
+      "https://www.postgresql.org/docs/16/tutorial-delete.html",
+      "https://www.postgresql.org/docs/16/tutorial-views.html",
+      "https://www.postgresql.org/docs/16/tutorial-fk.html",
+      "https://www.postgresql.org/docs/16/tutorial-transactions.html"
+    ],
+    "licence": "PostgreSQL License",
+    "bytes": 24898,
+    "words": 4069,
+    "pages": 10
+  },
+  {
+    "file": "pg16_ddl_constraints.md",
+    "title": "PostgreSQL 16 Data Definition: Tables, Defaults, Constraints, Altering, Schemas",
+    "url": "https://www.postgresql.org/docs/16/ddl-basics.html",
+    "urls": [
+      "https://www.postgresql.org/docs/16/ddl-basics.html",
+      "https://www.postgresql.org/docs/16/ddl-default.html",
+      "https://www.postgresql.org/docs/16/ddl-constraints.html",
+      "https://www.postgresql.org/docs/16/ddl-alter.html",
+      "https://www.postgresql.org/docs/16/ddl-schemas.html"
+    ],
+    "licence": "PostgreSQL License",
+    "bytes": 48839,
+    "words": 7943,
+    "pages": 18
+  },
+  {
+    "file": "pg16_queries_ctes.md",
+    "title": "PostgreSQL 16 Queries: Table Expressions, Select Lists, Union, Order, Limit, WITH CTEs",
+    "url": "https://www.postgresql.org/docs/16/queries-overview.html",
+    "urls": [
+      "https://www.postgresql.org/docs/16/queries-overview.html",
+      "https://www.postgresql.org/docs/16/queries-table-expressions.html",
+      "https://www.postgresql.org/docs/16/queries-select-lists.html",
+      "https://www.postgresql.org/docs/16/queries-union.html",
+      "https://www.postgresql.org/docs/16/queries-order.html",
+      "https://www.postgresql.org/docs/16/queries-limit.html",
+      "https://www.postgresql.org/docs/16/queries-with.html"
+    ],
+    "licence": "PostgreSQL License",
+    "bytes": 67832,
+    "words": 11884,
+    "pages": 27
+  },
+  {
+    "file": "pg16_indexes_transactions.md",
+    "title": "PostgreSQL 16 Indexes and Concurrency Control",
+    "url": "https://www.postgresql.org/docs/16/indexes-intro.html",
+    "urls": [
+      "https://www.postgresql.org/docs/16/indexes-intro.html",
+      "https://www.postgresql.org/docs/16/indexes-types.html",
+      "https://www.postgresql.org/docs/16/indexes-multicolumn.html",
+      "https://www.postgresql.org/docs/16/indexes-unique.html",
+      "https://www.postgresql.org/docs/16/mvcc-intro.html",
+      "https://www.postgresql.org/docs/16/transaction-iso.html"
+    ],
+    "licence": "PostgreSQL License",
+    "bytes": 41251,
+    "words": 6559,
+    "pages": 15
+  }
+]

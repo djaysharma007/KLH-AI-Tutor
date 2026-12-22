@@ -1,0 +1,12 @@
+{"question": "What are the six classes of essential nutrients?", "expected_file": "uh_human_nutrition_2020_ch1_3.md", "expected_page": 11, "expected_keywords": ["carbohydrates", "lipids", "proteins"]}
+{"question": "How is dietary energy measured in kilocalories?", "expected_file": "uh_human_nutrition_2020_ch1_3.md", "expected_page": 7, "expected_keywords": ["kilocalories", "calorie"]}
+{"question": "Why is water classified as an essential nutrient?", "expected_file": "uh_human_nutrition_2020_ch1_3.md", "expected_page": 2, "expected_keywords": ["water"]}
+{"question": "What is the difference between macronutrients and micronutrients?", "expected_file": "uh_human_nutrition_2020_ch1_3.md", "expected_page": 13, "expected_keywords": ["micronutrients"]}
+{"question": "How do vitamins differ from minerals in chemical structure?", "expected_file": "uh_human_nutrition_2020_ch1_3.md", "expected_page": 4, "expected_keywords": ["vitamins", "minerals"]}
+{"question": "What roles do carbohydrates play in the human body?", "expected_file": "wikibooks_nutrition_overview.md", "expected_page": 11, "expected_keywords": ["carbohydrate"]}
+{"question": "Why is dietary fiber included in a healthy diet?", "expected_file": "wikibooks_nutrition_overview.md", "expected_page": 9, "expected_keywords": ["fiber"]}
+{"question": "What is the role of protein and amino acids in nutrition?", "expected_file": "wikibooks_nutrition_overview.md", "expected_page": 2, "expected_keywords": ["protein"]}
+{"question": "How does a balanced diet support health and prevent deficiency?", "expected_file": "wikibooks_nutrition_overview.md", "expected_page": 1, "expected_keywords": ["diet"]}
+{"question": "What is Vitamin C (ascorbic acid) and why is it needed?", "expected_file": "wikibooks_vitamin_c.md", "expected_page": 3, "expected_keywords": ["ascorbic"]}
+{"question": "What deficiency disease results from severe lack of Vitamin C?", "expected_file": "wikibooks_vitamin_c.md", "expected_page": 3, "expected_keywords": ["scurvy"]}
+{"question": "Which foods are rich sources of Vitamin C?", "expected_file": "wikibooks_vitamin_c.md", "expected_page": 4, "expected_keywords": ["citrus"]}

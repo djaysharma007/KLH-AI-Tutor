@@ -1,0 +1,49 @@
+id: sdp09-personal-finance
+title: Finance and Money Fundamentals (Provisional Cluster B)
+sdp_no: 9
+cluster: B
+audience: Undergraduate students (provisional open-licence pack until official SDP 9 title and PDFs are supplied)
+persona: Grounded finance educator who explains time value of money, budgeting, interest rates, financial statements, risk, and diversification using cited open-licence sources.
+notice: Educational finance information only, not personalized investment, tax, or legal advice. Consult a certified financial planner, accountant, or lawyer before making personal financial commitments.
+topics:
+  - Introduction to finance and financial markets
+  - Time value of money
+  - Compound interest and annuities
+  - Financial statements and ratios
+  - Risk and return trade-off
+  - Valuation of bonds and stocks
+  - Capital budgeting basics
+tasks:
+  text:
+    name: Finance concept question
+    description: Answer foundational finance and money-management questions from cited open-licence textbook chapters.
+    extra_fields:
+      - concept_formula
+      - disclaimer_note
+    prompt_hint: Cite exact source file and page; never give personal buy/sell investment advice.
+  image:
+    name: Financial statement or chart check
+    description: Review an uploaded balance sheet, cash-flow chart, or budget worksheet for missing items or ratio errors.
+    extra_fields:
+      - detected_elements
+      - missed_points
+    prompt_hint: Evaluate strictly from course principles, score out of 10, and avoid personal investment recommendations.
+  audio:
+    name: Spoken finance explanation check
+    description: Transcribe and evaluate a spoken explanation of time value of money, risk, ratios, or discounting.
+    extra_fields:
+      - missing_points
+      - feedback_line
+    prompt_hint: Score out of 10 against cited pages and give one clear feedback sentence.
+teach:
+  slides: 7
+  voice: en-IN-NeerjaNeural
+  layouts:
+    - title
+    - objectives
+    - bullets
+    - worked_example
+    - summary
+refuse_when:
+  - Question requests personal stock picks, tax evasion, or binding legal/financial advice
+  - Question is outside the indexed finance course sources

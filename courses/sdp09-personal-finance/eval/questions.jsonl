@@ -1,0 +1,12 @@
+{"question": "What is the time value of money and why is a dollar today worth more?", "expected_file": "wikibooks_finance_tvm.md", "expected_page": 1, "expected_keywords": ["time value"]}
+{"question": "What is opportunity cost in financial decisions?", "expected_file": "wikibooks_finance_tvm.md", "expected_page": 2, "expected_keywords": ["opportunity cost"]}
+{"question": "How do compounding and future value work?", "expected_file": "wikibooks_finance_tvm.md", "expected_page": 3, "expected_keywords": ["future value"]}
+{"question": "What are present value and net present value (NPV)?", "expected_file": "wikibooks_finance_tvm.md", "expected_page": 3, "expected_keywords": ["net present value"]}
+{"question": "How is an annuity different from a perpetuity?", "expected_file": "wikibooks_finance_tvm.md", "expected_page": 6, "expected_keywords": ["annuity"]}
+{"question": "What is a bond and how is it valued?", "expected_file": "wikibooks_finance_markets_bonds.md", "expected_page": 1, "expected_keywords": ["bond"]}
+{"question": "What does yield to maturity (YTM) measure for a bond?", "expected_file": "wikibooks_finance_markets_bonds.md", "expected_page": 20, "expected_keywords": ["yield to maturity"]}
+{"question": "What does the yield curve show about interest rates?", "expected_file": "wikibooks_finance_markets_bonds.md", "expected_page": 1, "expected_keywords": ["yield curve"]}
+{"question": "How do money markets differ from stock markets?", "expected_file": "wikibooks_finance_markets_bonds.md", "expected_page": 4, "expected_keywords": ["money market"]}
+{"question": "What is financial risk in investing?", "expected_file": "wikibooks_finance_risk_budgeting.md", "expected_page": 1, "expected_keywords": ["risk"]}
+{"question": "What is beta in corporate finance?", "expected_file": "wikibooks_finance_risk_budgeting.md", "expected_page": 1, "expected_keywords": ["beta"]}
+{"question": "How should a person approach budgeting and paying off debt?", "expected_file": "wikibooks_finance_risk_budgeting.md", "expected_page": 1, "expected_keywords": ["budget"]}

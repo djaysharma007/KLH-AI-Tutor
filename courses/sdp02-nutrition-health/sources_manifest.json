@@ -1,0 +1,39 @@
+[
+  {
+    "file": "uh_human_nutrition_2020_ch1_3.md",
+    "title": "Human Nutrition: 2020 Edition (Selected pages 1-120, UH Manoa)",
+    "url": "https://pressbooks.oer.hawaii.edu/humannutrition2/",
+    "download_url": "https://pressbooks.oer.hawaii.edu/humannutrition2/open/download?type=pdf",
+    "licence": "CC BY 4.0",
+    "bytes": 122128,
+    "words": 17832,
+    "pages": 40,
+    "original_pdf_pages_extracted": 114
+  },
+  {
+    "file": "wikibooks_nutrition_overview.md",
+    "title": "Wikibooks: Nutrition and Diet",
+    "url": "https://en.wikibooks.org/wiki/Nutrition",
+    "urls": [
+      "https://en.wikibooks.org/wiki/Nutrition",
+      "https://en.wikibooks.org/wiki/Nutrition_and_Diet"
+    ],
+    "licence": "CC BY-SA 4.0",
+    "bytes": 49264,
+    "words": 7616,
+    "pages": 17
+  },
+  {
+    "file": "wikibooks_vitamin_c.md",
+    "title": "Wikibooks: Nutrition Vitamin C",
+    "url": "https://en.wikibooks.org/wiki/Nutrition/Vitamin_C",
+    "urls": [
+      "https://en.wikibooks.org/wiki/Nutrition/Vitamin_C",
+      "https://en.wikibooks.org/wiki/Vitamin_C"
+    ],
+    "licence": "CC BY-SA 4.0",
+    "bytes": 33434,
+    "words": 5397,
+    "pages": 12
+  }
+]

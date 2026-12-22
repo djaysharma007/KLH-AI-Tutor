@@ -1,0 +1,55 @@
+[
+  {
+    "file": "wikibooks_finance_tvm.md",
+    "title": "Wikibooks Principles of Finance: Basics and Time Value of Money",
+    "url": "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_1/The_Basics/Money",
+    "urls": [
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_1/The_Basics/Money",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_2/Time_Value_of_Money/Introduction",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_2/Time_Value_of_Money/Opportunity_Cost",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_2/Time_Value_of_Money/Compounding_and_FV",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_2/Time_Value_of_Money/PV_and_NPV",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_3/Applications_of_Time_Value_of_Money/Annuities",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_3/Applications_of_Time_Value_of_Money/Perpetuities"
+    ],
+    "licence": "CC BY-SA 4.0",
+    "bytes": 19453,
+    "words": 3100,
+    "pages": 7
+  },
+  {
+    "file": "wikibooks_finance_markets_bonds.md",
+    "title": "Wikibooks Principles of Finance: Markets and Bonds",
+    "url": "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter/Financial_Markets_and_Institutions/Interest",
+    "urls": [
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter/Financial_Markets_and_Institutions/Interest",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter/Financial_Markets_and_Institutions/Bond_Markets",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter/Financial_Markets_and_Institutions/Stock_Markets",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter/Financial_Markets_and_Institutions/Money_Markets",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_4/Bonds/Valuation",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_4/Bonds/YTM",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_4/Bonds/The_Yield_Curve"
+    ],
+    "licence": "CC BY-SA 4.0",
+    "bytes": 57452,
+    "words": 8950,
+    "pages": 20
+  },
+  {
+    "file": "wikibooks_finance_risk_budgeting.md",
+    "title": "Wikibooks Principles of Finance and Personal Finance: Risk, Budgeting, Debt",
+    "url": "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_5/Risk/Risk",
+    "urls": [
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_5/Risk/Risk",
+      "https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_6/Corp/Beta",
+      "https://en.wikibooks.org/wiki/Personal_Finance/Budgeting",
+      "https://en.wikibooks.org/wiki/Personal_Finance/Paying_Debt",
+      "https://en.wikibooks.org/wiki/Personal_Finance/Retirement",
+      "https://en.wikibooks.org/wiki/Personal_Finance/Assets/Stock"
+    ],
+    "licence": "CC BY-SA 4.0",
+    "bytes": 18255,
+    "words": 3077,
+    "pages": 7
+  }
+]

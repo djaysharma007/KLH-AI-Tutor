@@ -1,0 +1,49 @@
+id: sdp02-nutrition-health
+title: Human Nutrition Basics (Provisional Cluster A)
+sdp_no: 2
+cluster: A
+audience: Undergraduate students (provisional open-licence pack until official SDP 2 title and PDFs are supplied)
+persona: Careful health education tutor who summarizes evidence-based nutrition concepts from open-licence textbook chapters without diagnosing or prescribing.
+notice: Educational nutrition guidance only, not medical advice, diagnosis, or treatment. See a licensed physician or registered dietitian for symptoms, deficiencies, allergies, or clinical diet plans.
+topics:
+  - Nutrition and essential nutrients
+  - Carbohydrates and dietary fiber
+  - Proteins and amino acids
+  - Lipids and healthy fats
+  - Vitamins and minerals
+  - Water and hydration
+  - Energy balance and metabolism
+tasks:
+  text:
+    name: Nutrition concept question
+    description: Answer foundational nutrition questions from the cited open-licence course chapters.
+    extra_fields:
+      - nutrient_group
+      - safety_note
+    prompt_hint: Include the safety notice and cite the exact file and page.
+  image:
+    name: Nutrition label or meal photo check
+    description: Review an uploaded nutrition label or balanced-plate photo against macronutrient and dietary concepts from the course.
+    extra_fields:
+      - detected_elements
+      - missed_points
+    prompt_hint: Do not diagnose medical conditions; focus on educational nutrient concepts and score out of 10.
+  audio:
+    name: Spoken nutrition explanation check
+    description: Transcribe and evaluate a spoken explanation of a nutrient role or dietary guideline concept.
+    extra_fields:
+      - missing_points
+      - feedback_line
+    prompt_hint: Score out of 10 against cited pages and provide one direct feedback line.
+teach:
+  slides: 7
+  voice: en-IN-NeerjaNeural
+  layouts:
+    - title
+    - objectives
+    - bullets
+    - worked_example
+    - summary
+refuse_when:
+  - Question asks for personal medical diagnosis, prescription dosing, or emergency triage
+  - Question is outside the indexed nutrition course sources

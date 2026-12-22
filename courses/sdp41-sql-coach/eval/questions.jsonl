@@ -1,0 +1,14 @@
+{"question": "How do you filter rows in a SELECT query using a condition?", "expected_file": "pg16_sql_tutorial.md", "expected_page": 1, "expected_keywords": ["where"]}
+{"question": "How does a SQL join combine rows from two tables?", "expected_file": "pg16_sql_tutorial.md", "expected_page": 1, "expected_keywords": ["join"]}
+{"question": "What do aggregate functions like max, min, sum, and avg do?", "expected_file": "pg16_sql_tutorial.md", "expected_page": 1, "expected_keywords": ["aggregate", "group by"]}
+{"question": "How do views work in PostgreSQL?", "expected_file": "pg16_sql_tutorial.md", "expected_page": 6, "expected_keywords": ["create view"]}
+{"question": "Why are foreign keys used to keep data consistent?", "expected_file": "pg16_sql_tutorial.md", "expected_page": 1, "expected_keywords": ["foreign key"]}
+{"question": "How do transactions guarantee atomic updates with COMMIT and ROLLBACK?", "expected_file": "pg16_sql_tutorial.md", "expected_page": 9, "expected_keywords": ["commit", "rollback"]}
+{"question": "What is a check constraint in a table definition?", "expected_file": "pg16_ddl_constraints.md", "expected_page": 3, "expected_keywords": ["check constraint"]}
+{"question": "How do primary keys differ from unique and not-null constraints?", "expected_file": "pg16_ddl_constraints.md", "expected_page": 3, "expected_keywords": ["primary key"]}
+{"question": "How do you add or remove columns with ALTER TABLE?", "expected_file": "pg16_ddl_constraints.md", "expected_page": 5, "expected_keywords": ["alter table"]}
+{"question": "What does the WITH clause (common table expression) do in queries?", "expected_file": "pg16_queries_ctes.md", "expected_page": 19, "expected_keywords": ["common table"]}
+{"question": "How do UNION, INTERSECT, and EXCEPT combine query results?", "expected_file": "pg16_queries_ctes.md", "expected_page": 17, "expected_keywords": ["union", "intersect"]}
+{"question": "What are the main index types such as B-tree, Hash, GiST, and GIN?", "expected_file": "pg16_indexes_transactions.md", "expected_page": 2, "expected_keywords": ["b-tree"]}
+{"question": "What is MVCC and how does snapshot isolation handle concurrent readers?", "expected_file": "pg16_indexes_transactions.md", "expected_page": 1, "expected_keywords": ["mvcc"]}
+{"question": "What are the transaction isolation levels such as Read Committed and Serializable?", "expected_file": "pg16_indexes_transactions.md", "expected_page": 7, "expected_keywords": ["serializable"]}
