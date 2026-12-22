@@ -1,0 +1,41 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Generated media and downloaded models
+media/
+models/
+volumes/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node / Web
+node_modules/
+web/node_modules/
+web/dist/
+dist/
+.vite/
+
+# Local databases / caches
+chroma_data/
+mongo_data/
+ollama_data/
+*.db
+*.sqlite
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
