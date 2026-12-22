@@ -1,0 +1,217 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  chroma:
+    image: chromadb/chroma:0.5.23
+    restart: unless-stopped
+    environment:
+      - IS_PERSISTENT=TRUE
+      - PERSIST_DIRECTORY=/chroma/chroma
+      - ANONYMIZED_TELEMETRY=FALSE
+    volumes:
+      - chroma_data:/chroma/chroma
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/heartbeat')\" || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      - OLLAMA_KEEP_ALIVE=10m
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  auth:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "app.auth.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - SERVICE_NAME=auth
+    volumes:
+      - ./courses:/app/courses:ro
+      - ./prompts:/app/prompts:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8001/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "app.rag.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - SERVICE_NAME=rag
+    volumes:
+      - ./courses:/app/courses
+      - ./prompts:/app/prompts:ro
+      - ./models:/models
+      - media_data:/media
+    depends_on:
+      mongo:
+        condition: service_healthy
+      chroma:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8002/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  tts:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "app.tts.main:app", "--host", "0.0.0.0", "--port", "8005"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - SERVICE_NAME=tts
+    volumes:
+      - ./models:/models:ro
+      - ./courses:/app/courses:ro
+      - media_data:/media
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8005/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  teach:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "app.teach.main:app", "--host", "0.0.0.0", "--port", "8003"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - SERVICE_NAME=teach
+    volumes:
+      - ./courses:/app/courses:ro
+      - ./prompts:/app/prompts:ro
+      - media_data:/media
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+      tts:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8003/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  practice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "app.practice.main:app", "--host", "0.0.0.0", "--port", "8004"]
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - SERVICE_NAME=practice
+    volumes:
+      - ./courses:/app/courses:ro
+      - ./prompts:/app/prompts:ro
+      - ./models:/models
+      - media_data:/media
+    depends_on:
+      mongo:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+      tts:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8004/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["uvicorn", "app.gateway.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      - SERVICE_NAME=gateway
+    volumes:
+      - ./courses:/app/courses
+      - ./prompts:/app/prompts:ro
+      - media_data:/media
+    depends_on:
+      web:
+        condition: service_healthy
+      auth:
+        condition: service_healthy
+      rag:
+        condition: service_healthy
+      teach:
+        condition: service_healthy
+      practice:
+        condition: service_healthy
+      tts:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo_data:
+  chroma_data:
+  ollama_data:
+  media_data:

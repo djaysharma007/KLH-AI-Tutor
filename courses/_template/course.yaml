@@ -1,0 +1,44 @@
+id: sdp00-template
+title: Replace With Course Title
+sdp_no: 0
+cluster: C
+audience: Undergraduate students
+persona: Clear university tutor who explains concepts with concrete examples from the course files.
+notice: null
+topics:
+  - Topic one
+  - Topic two
+  - Topic three
+tasks:
+  text:
+    name: Concept question
+    description: Answer a question from course sources with citations.
+    extra_fields:
+      - key_term
+    prompt_hint: Cite exact source pages and keep answers concise.
+  image:
+    name: Diagram or work check
+    description: Review an uploaded diagram, photo, or screenshot against course concepts.
+    extra_fields:
+      - detected_elements
+      - missed_points
+    prompt_hint: Score out of 10 and list specific missing or incorrect details.
+  audio:
+    name: Spoken explanation check
+    description: Transcribe and score a spoken answer against course material.
+    extra_fields:
+      - missing_points
+      - feedback_line
+    prompt_hint: Score out of 10 with one direct feedback sentence.
+teach:
+  slides: 7
+  voice: en-IN-NeerjaNeural
+  layouts:
+    - title
+    - objectives
+    - bullets
+    - worked_example
+    - summary
+refuse_when:
+  - Question is outside this course's syllabus and source files
+  - Question asks for unsafe or harmful instructions
