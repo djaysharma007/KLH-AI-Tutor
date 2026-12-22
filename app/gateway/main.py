@@ -145,12 +145,13 @@ async def get_traces(admin: TokenUser = Depends(require_roles("admin"))):
 
 @app.post("/admin/courses", status_code=status.HTTP_201_CREATED)
 async def upload_course_pack(
+    request: Request,
     course_yaml: str = Form(...),
     eval_jsonl: str = Form(""),
     files: list[UploadFile] = File(default=[]),
     admin: TokenUser = Depends(require_roles("admin")),
 ):
-    """Upload a surprise course pack directly through the admin UI (no code changes needed)."""
+    """Upload, ingest, and enroll demo student/faculty for a surprise course pack (zero code changes)."""
     cfg = get_settings()
     try:
         parsed = yaml.safe_load(course_yaml)
@@ -181,7 +182,46 @@ async def upload_course_pack(
     if eval_jsonl.strip():
         (eval_dir / "questions.jsonl").write_text(eval_jsonl.strip() + "\n", encoding="utf-8")
 
-    return {"course_id": course.id, "folder": folder, "saved_files": saved_files}
+    # Enroll demo student and faculty accounts in MongoDB so they can access immediately
+    enrolled_users: list[str] = []
+    try:
+        db = get_db()
+        for email in (cfg.demo_student_email.lower().strip(), cfg.demo_faculty_email.lower().strip()):
+            if email:
+                res = await db.users.update_one(
+                    {"email": email},
+                    {"$addToSet": {"courses": course.id}},
+                )
+                if res.matched_count:
+                    enrolled_users.append(email)
+    except Exception as exc:
+        print(f"[gateway] enroll warning for {course.id}: {exc}")
+
+    # Trigger RAG ingestion immediately when source files are included
+    ingest_result: dict[str, Any] | None = None
+    ingest_error: str | None = None
+    if saved_files:
+        try:
+            async with httpx.AsyncClient(timeout=180.0) as client:
+                r = await client.post(
+                    f"{cfg.rag_url.rstrip('/')}/courses/{course.id}/ingest",
+                    headers=auth_headers_from_request(request),
+                )
+            if r.status_code == 200:
+                ingest_result = r.json().get("result", r.json())
+            else:
+                ingest_error = f"Ingest returned HTTP {r.status_code}: {scrub_secrets(r.text[:200])}"
+        except Exception as exc:
+            ingest_error = f"Ingest request failed: {type(exc).__name__}"
+
+    return {
+        "course_id": course.id,
+        "folder": folder,
+        "saved_files": saved_files,
+        "enrolled_users": enrolled_users,
+        "ingest": ingest_result,
+        "ingest_error": ingest_error,
+    }
 
 
 def _extract_course_id(path: str) -> str:

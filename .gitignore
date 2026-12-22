@@ -25,6 +25,7 @@ web/node_modules/
 web/dist/
 dist/
 .vite/
+*.tsbuildinfo
 
 # Local databases / caches
 chroma_data/

@@ -104,11 +104,25 @@ export function AdminPage({ onHealthChanged }: { onHealthChanged: () => void }) 
       if (courseFiles) {
         Array.from(courseFiles).forEach((f) => fd.append("files", f));
       }
-      const res = await apiFetch<{ course_id: string; saved_files: string[] }>("/admin/courses", {
+      const res = await apiFetch<{
+        course_id: string;
+        saved_files: string[];
+        enrolled_users?: string[];
+        ingest?: { chunks_upserted?: number; files_processed?: number };
+        ingest_error?: string | null;
+      }>("/admin/courses", {
         method: "POST",
         body: fd,
       });
-      setMessage(`Course pack '${res.course_id}' saved with ${res.saved_files.length} source files. Run ingest from Faculty workspace.`);
+      const ingestNote = res.ingest
+        ? `Ingested ${res.ingest.files_processed ?? res.saved_files.length} files (${res.ingest.chunks_upserted ?? 0} chunks).`
+        : res.ingest_error
+          ? `Ingest warning: ${res.ingest_error}`
+          : "Add source files and ingest from Faculty workspace.";
+      const enrollNote = res.enrolled_users?.length
+        ? ` Enrolled: ${res.enrolled_users.join(", ")}.`
+        : "";
+      setMessage(`Course pack '${res.course_id}' saved. ${ingestNote}${enrollNote}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Course upload failed.");
     }

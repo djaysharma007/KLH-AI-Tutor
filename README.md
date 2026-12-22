@@ -76,7 +76,7 @@ docker compose exec rag python scripts/ingest.py
 
 ## Courses and source licences
 
-Note: SDP 41 matches `sdp41-sql-coach` in `docs/PRD.md`. Because SDP 2 and SDP 9 course names and PDFs were not supplied at build time, `sdp02-nutrition-health` (Cluster A) and `sdp09-personal-finance` (Cluster B) are provisional open-licence packs that also exercise the required safety notice banner. Replace them with official course packs before final submission if your registered topics differ.
+Team 84 wraps to home course **SDP 34** (awaiting the problem statement PDF / SDP appendix for SDP 34's exact title, cluster, and focus). Chosen courses from `{41, 24, 9}` are listed below; once SDP 34's cluster is confirmed, keep the two chosen courses from the two other clusters and register them with the organisers.
 
 ### SDP 41: SQL and Relational Databases (`sdp41-sql-coach`, Cluster C)
 
@@ -89,7 +89,7 @@ Note: SDP 41 matches `sdp41-sql-coach` in `docs/PRD.md`. Because SDP 2 and SDP 9
 
 Total: 4 files, 70 pseudo-pages (450 words per page, matching `app/rag/main.py`). Eval file: `courses/sdp41-sql-coach/eval/questions.jsonl` (14 verified questions).
 
-### SDP 2: Human Nutrition Basics (`sdp02-nutrition-health`, Provisional Cluster A)
+### SDP 24: Kitchen-to-Nutrition Coach (`sdp24-nutrition-coach`, Cluster A)
 
 | Title | Source URL | Licence | Size (bytes) | Pseudo-pages |
 | --- | --- | --- | ---: | ---: |
@@ -97,9 +97,9 @@ Total: 4 files, 70 pseudo-pages (450 words per page, matching `app/rag/main.py`)
 | Wikibooks: Nutrition and Diet | https://en.wikibooks.org/wiki/Nutrition | CC BY-SA 4.0 | 49,264 | 17 |
 | Wikibooks: Nutrition Vitamin C | https://en.wikibooks.org/wiki/Nutrition/Vitamin_C | CC BY-SA 4.0 | 33,434 | 12 |
 
-Total: 3 files, 69 pseudo-pages. The original 26.8 MB PDF exceeded the 10 MB per-file ingest cap, so pages 1 to 120 were extracted to Markdown with original PDF page markers and full CC BY 4.0 attribution. Eval file: `courses/sdp02-nutrition-health/eval/questions.jsonl` (12 verified questions).
+Total: 3 files, 69 pseudo-pages. The original 26.8 MB PDF exceeded the 10 MB per-file ingest cap, so pages 1 to 120 were extracted to Markdown with original PDF page markers and full CC BY 4.0 attribution. Eval file: `courses/sdp24-nutrition-coach/eval/questions.jsonl` (12 verified questions).
 
-### SDP 9: Finance and Money Fundamentals (`sdp09-personal-finance`, Provisional Cluster B)
+### SDP 9: Money-Smart Banking Tutor (`sdp09-banking-tutor`, Cluster B)
 
 | Title | Source URL | Licence | Size (bytes) | Pseudo-pages |
 | --- | --- | --- | ---: | ---: |
@@ -107,14 +107,14 @@ Total: 3 files, 69 pseudo-pages. The original 26.8 MB PDF exceeded the 10 MB per
 | Wikibooks Principles of Finance: Markets and Bonds | https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter/Financial_Markets_and_Institutions/Interest | CC BY-SA 4.0 | 57,452 | 20 |
 | Wikibooks Principles of Finance and Personal Finance: Risk, Budgeting, Debt | https://en.wikibooks.org/wiki/Principles_of_Finance/Section_1/Chapter_5/Risk/Risk | CC BY-SA 4.0 | 18,255 | 7 |
 
-Total: 3 files, 34 pseudo-pages. Eval file: `courses/sdp09-personal-finance/eval/questions.jsonl` (12 verified questions).
+Total: 3 files, 34 pseudo-pages. Eval file: `courses/sdp09-banking-tutor/eval/questions.jsonl` (12 verified questions).
 
 ## Online and offline models and voices
 
 | Component | Online choice | Offline choice | Reason |
 | --- | --- | --- | --- |
-| Text and structured JSON LLM | Gemini `gemini-2.5-flash` (or Groq `llama-3.3-70b-versatile`) via `.env` | Ollama `qwen2.5:3b` | Free-tier cloud APIs return fast JSON with schema retries; `qwen2.5:3b` fits laptop RAM and handles local JSON mode without a network connection. |
-| Vision check | Gemini `gemini-2.5-flash` (or Groq `meta-llama/llama-4-scout-17b-16e-instruct`) | Explicit offline notice | Image grading needs a vision model, so offline mode returns a clear message asking for a connection. |
+| Text and structured JSON LLM | Gemini `gemini-3.8-flash` (or Groq `openai/gpt-oss-120b`) via `.env` | Ollama `qwen2.5:3b` | Free-tier cloud APIs return fast JSON with schema retries; `qwen2.5:3b` fits laptop RAM and handles local JSON mode without a network connection. |
+| Vision check | Gemini `gemini-3.8-flash` (or Groq `qwen/qwen3.8-27b`) | Explicit offline notice | Image grading needs a vision model, so offline mode returns a clear message asking for a connection. |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (local) | `sentence-transformers/all-MiniLM-L6-v2` (local) | One local index works identically online and offline with no re-indexing. |
 | Text to speech | `edge-tts` with `en-IN-NeerjaNeural` | Piper `en_US-lessac-medium` (63 MB ONNX) | `edge-tts` provides a free Indian English neural voice online; `rhasspy/piper-voices` does not publish an `en_IN` voice directory, so Piper uses `en_US-lessac-medium` offline. |
 | Speech to text | `faster-whisper` `tiny.en` (local CPU int8) | `faster-whisper` `tiny.en` (local CPU int8) | Fast local transcription for raise hand, spoken answers, and viva without extra API fees. |
@@ -126,8 +126,8 @@ Run `POST /courses/{id}/eval` (or press **Run eval** on the Q&A tab) after inges
 | Course | Eval questions | Hit Rate@5 | MRR | Status |
 | --- | ---: | --- | --- | --- |
 | `sdp41-sql-coach` | 14 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
-| `sdp02-nutrition-health` | 12 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
-| `sdp09-personal-finance` | 12 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
+| `sdp24-nutrition-coach` | 12 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
+| `sdp09-banking-tutor` | 12 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
 
 ## Adding a surprise course
 

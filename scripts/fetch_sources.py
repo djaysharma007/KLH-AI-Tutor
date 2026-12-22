@@ -184,8 +184,8 @@ def main() -> None:
     (sql_dir / "sources_manifest.json").write_text(json.dumps(sql_manifest, indent=2), encoding="utf-8")
     print("SDP 41 ready:", sum(m["pages"] for m in sql_manifest), "pseudo-pages")
 
-    # 2. SDP 2: Provisional Cluster A (Human Nutrition - UH Pressbooks CC BY + Wikibooks CC BY-SA)
-    nut_dir = ROOT / "courses" / "sdp02-nutrition-health"
+    # 2. SDP 24: Kitchen-to-Nutrition Coach (Cluster A - UH Pressbooks CC BY + Wikibooks CC BY-SA)
+    nut_dir = ROOT / "courses" / "sdp24-nutrition-coach"
     (nut_dir / "sources").mkdir(parents=True, exist_ok=True)
     pdf_url = "https://pressbooks.oer.hawaii.edu/humannutrition2/open/download?type=pdf"
     pdf_path = nut_dir / "sources" / "uh_human_nutrition_2020.pdf"
@@ -220,8 +220,8 @@ def main() -> None:
     (nut_dir / "sources_manifest.json").write_text(json.dumps(nut_manifest, indent=2), encoding="utf-8")
     print("SDP 2 ready:", sum(m["pages"] for m in nut_manifest), "pages")
 
-    # 3. SDP 9: Provisional Cluster B (Finance Fundamentals - Wikibooks CC BY-SA 4.0)
-    fin_dir = ROOT / "courses" / "sdp09-personal-finance"
+    # 3. SDP 9: Money-Smart Banking Tutor (Cluster B - Wikibooks CC BY-SA 4.0)
+    fin_dir = ROOT / "courses" / "sdp09-banking-tutor"
     fin_manifest = [
         fetch_wikibooks_group(
             fin_dir,

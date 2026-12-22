@@ -1,9 +1,9 @@
-id: sdp02-nutrition-health
-title: Human Nutrition Basics (Provisional Cluster A)
-sdp_no: 2
+id: sdp24-nutrition-coach
+title: Kitchen-to-Nutrition Coach
+sdp_no: 24
 cluster: A
-audience: Undergraduate students (provisional open-licence pack until official SDP 2 title and PDFs are supplied)
-persona: Careful health education tutor who summarizes evidence-based nutrition concepts from open-licence textbook chapters without diagnosing or prescribing.
+audience: Undergraduate students and everyday learners
+persona: Careful health education tutor who explains evidence-based nutrition and meal concepts from open-licence textbook chapters without diagnosing or prescribing.
 notice: Educational nutrition guidance only, not medical advice, diagnosis, or treatment. See a licensed physician or registered dietitian for symptoms, deficiencies, allergies, or clinical diet plans.
 topics:
   - Nutrition and essential nutrients
