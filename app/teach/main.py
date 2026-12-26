@@ -320,7 +320,7 @@ async def _run_lesson_job(
             r = await client.post(
                 f"{cfg.rag_url.rstrip('/')}/courses/{course_id}/retrieve",
                 headers=auth_header,
-                json={"query": body.topic, "top_k": 10},
+                json={"query": body.topic, "top_k": 6},
             )
         if r.status_code != 200:
             raise RuntimeError(f"RAG retrieve failed: HTTP {r.status_code}")
@@ -331,7 +331,7 @@ async def _run_lesson_job(
         await _set_job(job_id, "running", 35, "Planning objectives and cited slides")
         prompt_path = Path(cfg.prompts_dir) / "build_deck.v1.txt"
         tpl = prompt_path.read_text(encoding="utf-8")
-        slide_count = 7 if body.length_min == 5 else 8
+        slide_count = 6 if body.length_min == 5 else 8
         system = tpl.format(
             course_title=course.title,
             persona=course.persona,
@@ -342,7 +342,7 @@ async def _run_lesson_job(
             slide_count=slide_count,
         )
         source_block = "\n\n---\n\n".join(
-            f"[chunk_id={h['chunk_id']} file={h['file']} page={h['page']}]\n{h['text']}"
+            f"[chunk_id={h['chunk_id']} file={h['file']} page={h['page']}]\n{h['text'][:900]}"
             for h in hits
         )
         user_prompt = (

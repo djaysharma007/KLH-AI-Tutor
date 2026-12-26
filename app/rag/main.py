@@ -26,7 +26,7 @@ from app.common.courses import (
     list_all_courses,
     list_courses_for_user,
 )
-from app.common.db import ensure_indexes, get_db, ping_mongo
+from app.common.db import ensure_indexes, get_db, get_kill_switch, ping_mongo
 from app.common.llm import generate_structured
 from app.common.safety import wrap_untrusted_data
 from app.common.schemas import MetricsInfo, ModelInfo, ResponseEnvelope, SourceRef, TokenUser
@@ -394,6 +394,7 @@ async def ask_endpoint(
 
     if not hits or max_score < MIN_SIMILARITY_THRESHOLD:
         latency = int((time.monotonic() - start) * 1000)
+        is_off = body.force_offline or (await get_kill_switch())
         return ResponseEnvelope(
             course_id=course.id,
             task=course.tasks.text.name,
@@ -408,7 +409,7 @@ async def ask_endpoint(
             },
             sources=[],
             notice=course.notice,
-            model=ModelInfo(provider="local-retrieval", name=get_settings().embedding_model, mode="offline" if body.force_offline else "online"),
+            model=ModelInfo(provider="local-retrieval", name=get_settings().embedding_model, mode="offline" if is_off else "online"),
             metrics=MetricsInfo(latency_ms=latency),
         ).model_dump()
 

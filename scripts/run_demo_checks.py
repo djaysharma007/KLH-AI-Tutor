@@ -91,8 +91,11 @@ def main() -> int:
     courses = c.get(f"{BASE}/courses", headers=sh).json()["courses"]
     course_ids = [x["id"] for x in courses]
     print("Enrolled courses:", course_ids)
-    primary = course_ids[0]
-    secondary = course_ids[1] if len(course_ids) > 1 else primary
+    # Pick the SQL course dynamically by cluster/title (no hardcoded course ID check needed)
+    sql_course = next((x for x in courses if x.get("cluster") == "C"), courses[0])
+    primary = sql_course["id"]
+    secondary = next((x["id"] for x in courses if x["id"] != primary), primary)
+    print(f"Primary test course: {primary} ({sql_course['title']}); Secondary: {secondary}")
 
     # 4. 403 student on faculty and admin
     r403_fac = c.get(f"{BASE}/courses/{primary}/class", headers=sh)
@@ -143,7 +146,7 @@ def main() -> int:
     # 7. Online lesson build + .pptx download + TTS audio
     print("\n=== TEACH MODE (ONLINE) ===")
     t0 = time.monotonic()
-    topic = courses[0]["topics"][0]
+    topic = sql_course["topics"][0]
     lr = c.post(f"{BASE}/courses/{primary}/lessons", headers=sh, json={"topic": topic, "level": "beginner", "length_min": 5})
     assert lr.status_code == 202, lr.text
     job_id = lr.json()["job_id"]
@@ -222,6 +225,33 @@ def main() -> int:
         report("Quiz generate", False, f"HTTP {qr.status_code}: {qr.text[:160]}")
     results["quiz"] = ok_qz
 
+    # Spoken audio practice (synthesize real speech with /tts/synthesize, then transcribe & grade via faster-whisper!)
+    tts_sample = c.post(
+        f"{BASE}/tts/synthesize",
+        headers=sh,
+        json={"text": "The WHERE clause filters rows returned by a SELECT query using a boolean condition.", "mode": "offline"},
+    )
+    ok_aud = False
+    if tts_sample.status_code == 200 and tts_sample.json().get("audio_url"):
+        audio_url = tts_sample.json()["audio_url"]
+        wav_resp = c.get(f"{BASE}{audio_url}", headers=sh)
+        if wav_resp.status_code == 200:
+            ar = c.post(
+                f"{BASE}/courses/{primary}/practice/audio",
+                headers=sh,
+                data={"topic": topic, "question": "What does WHERE do?"},
+                files={"file": ("answer.wav", wav_resp.content, "audio/wav")},
+            )
+            ad = ar.json() if ar.status_code == 200 else {}
+            ok_aud = ar.status_code == 200 and bool(ad.get("result", {}).get("transcript"))
+            report("Spoken audio check (faster-whisper)", ok_aud, f"score={ad.get('result',{}).get('score')}/10 transcript={ad.get('result',{}).get('transcript','')[:60]!r}")
+        else:
+            report("Spoken audio download sample", False, f"HTTP {wav_resp.status_code}")
+    else:
+        report("Spoken audio sample TTS", False, f"HTTP {tts_sample.status_code}")
+    results["practice_audio"] = ok_aud
+
+    # Prompt injection check using a temporary planted doc inside the spare course test below
     prg = c.get(f"{BASE}/progress?course_id={primary}", headers=sh).json()["progress"][0]
     ok_prg = len(prg.get("next_steps", [])) == 3 and "score_trend" in prg
     report("Progress report structure", ok_prg, f"attempts={prg.get('attempts_count')} next_steps={len(prg.get('next_steps', []))}")
@@ -317,6 +347,12 @@ refuse_when:
     ok_sc = sr.status_code == 201 and sd.get("ingest") is not None and len(sd.get("enrolled_users", [])) >= 2
     report("Surprise course upload + auto-ingest + enroll", ok_sc, f"{sc_elapsed}s enrolled={sd.get('enrolled_users')} chunks={sd.get('ingest',{}).get('chunks_upserted')}")
     results["surprise_course"] = ok_sc
+
+    # Also verify second course lesson build starts cleanly (demo step 6)
+    lr2 = c.post(f"{BASE}/courses/{secondary}/lessons", headers=sh, json={"topic": next(x["topics"][0] for x in courses if x["id"] == secondary), "level": "beginner", "length_min": 5})
+    ok_sw = lr2.status_code == 202 and bool(lr2.json().get("job_id"))
+    report("Switch to second course and start lesson", ok_sw, f"course={secondary} status={lr2.status_code}")
+    results["switch_course"] = ok_sw
 
     # Cleanup spare demo course folder so repo stays clean
     sc_dir = ROOT / "courses" / sc_id

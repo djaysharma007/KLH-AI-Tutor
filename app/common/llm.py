@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import re
@@ -148,6 +149,9 @@ async def _call_gemini(
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={key}"
     async with httpx.AsyncClient(timeout=cfg.cloud_timeout_s) as client:
         resp = await client.post(url, json=payload)
+        if resp.status_code in {500, 502, 503, 504}:
+            await asyncio.sleep(2.0)
+            resp = await client.post(url, json=payload)
     if resp.status_code == 429:
         raise RuntimeError("gemini rate limited (429)")
     resp.raise_for_status()
@@ -218,11 +222,11 @@ async def _call_ollama(prompt: str, system: str, json_mode: bool) -> tuple[str, 
             {"role": "system", "content": f"{SYSTEM_DATA_GUARD}\n\n{system}"},
             {"role": "user", "content": prompt},
         ],
-        "options": {"temperature": 0.2},
+        "options": {"temperature": 0.2, "num_ctx": 4096},
     }
     if json_mode:
         payload["format"] = "json"
-    async with httpx.AsyncClient(timeout=120.0) as client:
+    async with httpx.AsyncClient(timeout=180.0) as client:
         resp = await client.post(f"{cfg.ollama_base_url.rstrip('/')}/api/chat", json=payload)
     resp.raise_for_status()
     data = resp.json()
@@ -310,8 +314,10 @@ async def generate_structured(
     """Generate JSON matching schema; retry once with validation error, then fall back to Ollama."""
     last_err = ""
     res: LLMResult | None = None
-    attempts = [(force_offline, prompt), (force_offline, None)]
+    attempts = [(force_offline, prompt)]
     if not force_offline:
+        attempts.append((True, None))
+    else:
         attempts.append((True, None))
 
     for offline_flag, custom_prompt in attempts:

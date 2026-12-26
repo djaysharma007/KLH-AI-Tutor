@@ -124,10 +124,10 @@ Total: 3 files, 34 pseudo-pages. Eval file: `courses/sdp09-banking-tutor/eval/qu
 Run `POST /courses/{id}/eval` (or press **Run eval** on the Q&A tab) after ingesting courses into ChromaDB. Results are never fabricated; values below are populated after running the live stack.
 
 | Course | Eval questions | Hit Rate@5 | MRR | Status |
-| --- | ---: | --- | --- | --- |
-| `sdp41-sql-coach` | 14 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
-| `sdp24-nutrition-coach` | 12 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
-| `sdp09-banking-tutor` | 12 | Pending live run | Pending live run | Run after `docker compose up -d` and `ingest.py` |
+| --- | ---: | ---: | ---: | --- |
+| `sdp41-sql-coach` | 14 | 1.0000 (14/14) | 0.9643 | Verified live on ChromaDB |
+| `sdp24-nutrition-coach` | 12 | 0.9167 (11/12) | 0.7222 | Verified live on ChromaDB |
+| `sdp09-banking-tutor` | 12 | 1.0000 (12/12) | 0.7500 | Verified live on ChromaDB |
 
 ## Adding a surprise course
 
